@@ -227,7 +227,7 @@ async function login(){
  const e=lu.value.trim().toLowerCase(),u=D.usr.find(x=>(x.email||"")===e&&x.hash);let ok=false;
  if(u)ok=(await hp(lp.value,u.salt))===u.hash;
  if(ok&&u&&u.cambiar){PEND=u;render();return}if(ok){ROL=u?u.rol:"RR.HH.";enter();render()}else le.classList.remove("hide")}
-function listUsr(){$("ulist").innerHTML=D.usr.length?D.usr.map(r=>`<div class="row"><span style="flex:1"><b>${esc(r.nombre)}</b> <span class="tag">${esc(r.rol)}</span><div class="mut">${esc(r.email)}</div></span><button onclick="clave('${r.id}')">Cambiar clave</button> <button onclick="del('usr','${r.id}')">Quitar</button></div>`).join(""):'<p class="mut">Aún no hay usuarios. Mientras esté vacío, solo quien administra el portal puede configurarlo.</p>'}
+function listUsr()function listUsr(){$("ulist").innerHTML=D.usr.length?D.usr.map(r=>`<div class="row"><span style="flex:1"><b>${esc(r.nombre)}</b> <span class="tag">${esc(r.rol)}</span><div class="mut">${esc(r.email)}</div></span><button onclick="cambiarUsuario('${r.id}')">Cambiar usuario</button> <button onclick="clave('${r.id}')">Cambiar clave</button> <button onclick="del('usr','${r.id}')">Quitar</button></div>`).join(""):'<p class="mut">Aún no hay usuarios. Mientras esté vacío, solo quien administra el portal puede configurarlo.</p>'}
 ["leg","pue","cv","ind"].forEach(k=>{buildForm(k);for(const n in EJ[k]){const e=$("f-"+k).querySelector(`[name=${n}]`);if(e&&e.tagName!=="SELECT"&&e.type!=="date")e.placeholder="Ej: "+EJ[k][n]}});render();
 (async()=>{try{
  const u=await claude.use("user"),d=await claude.use("db");
